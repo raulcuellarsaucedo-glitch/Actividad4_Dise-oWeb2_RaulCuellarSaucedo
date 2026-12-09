@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestor de Tareas - Diseño Web II</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="container header-content">
+      <div>
+        <h1>Mi Lista de Tareas</h1>
+        <p class="subtitle">Organiza tus pendientes diarios de forma rápida y sencilla</p>
+      </div>
+      <button type="button" class="btn-theme" id="toggle-theme" aria-label="Cambiar tema visual" title="Alternar entre modo claro y oscuro">
+        <span id="theme-icon" aria-hidden="true">🌙</span>
+        <span id="theme-text">Modo Oscuro</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <div class="row">
+      <!-- Panel de control para agregar tareas -->
+      <section class="col-md-4 col-sm-12" aria-labelledby="titulo-nueva-tarea">
+        <article class="card-panel">
+          <h2 id="titulo-nueva-tarea" class="panel-title">Agregar Nueva Tarea</h2>
+          <form id="task-form" novalidate>
+            <div class="form-group">
+              <label for="new-item">Descripción de la tarea:</label>
+              <input
+                class="form-control custom-input"
+                type="text"
+                placeholder="Ej. Entregar práctica de Diseño Web II..."
+                id="new-item"
+                maxlength="120"
+                autofocus
+                required
+              />
+              <small id="form-feedback" class="feedback-msg" role="alert" aria-live="polite"></small>
+            </div>
+
+            <div class="action-buttons">
+              <button type="submit" class="btn btn-custom-add" id="add">
+                + Agregar Tarea
+              </button>
+              <button type="button" class="btn btn-custom-clear" id="removeAll">
+                Vaciar Todo
+              </button>
+            </div>
+          </form>
+        </article>
+      </section>
+
+      <!-- Panel de listado y filtrado de tareas -->
+      <section class="col-md-8 col-sm-12" aria-labelledby="titulo-lista-tareas">
+        <article class="card-panel">
+          <div class="list-header">
+            <h2 id="titulo-lista-tareas" class="panel-title">Mis Tareas Pendientes</h2>
+            <div class="stats-badges" aria-live="polite">
+              <span class="badge-stat">Total: <strong id="total-count">0</strong></span>
+              <span class="badge-stat badge-pending">Pendientes: <strong id="pending-count">0</strong></span>
+              <span class="badge-stat badge-done">Completadas: <strong id="completed-count">0</strong></span>
+            </div>
+          </div>
+
+          <!-- Barra de búsqueda y filtros -->
+          <div class="filter-bar">
+            <input
+              type="search"
+              id="search-task"
+              class="form-control custom-input search-input"
+              placeholder="Buscar tarea por palabra clave..."
+              aria-label="Buscar tarea"
+            />
+            <div class="filter-group" role="group" aria-label="Filtrar tareas por estado">
+              <button type="button" class="btn-filter active" data-filter="all">Todas</button>
+              <button type="button" class="btn-filter" data-filter="pending">Pendientes</button>
+              <button type="button" class="btn-filter" data-filter="completed">Completadas</button>
+            </div>
+          </div>
+
+          <ul id="mylist" class="list-group task-list" aria-label="Lista de tareas"></ul>
+
+          <p id="empty-state" class="empty-message">
+            No hay tareas registradas por el momento. ¡Agrega tu primera tarea!
+          </p>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>Proyecto adaptado y modernizado con HTML5, CSS3 y jQuery &bull; Diseño Web II (2026)</p>
+    </div>
+  </footer>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>
