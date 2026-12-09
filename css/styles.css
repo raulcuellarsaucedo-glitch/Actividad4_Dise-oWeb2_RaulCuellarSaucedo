@@ -1,0 +1,425 @@
+:root {
+  --bg-body: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-header: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-header: #ffffff;
+  --border-color: #e2e8f0;
+  --input-bg: #f8fafc;
+  --accent-primary: #2563eb;
+  --accent-primary-hover: #1d4ed8;
+  --accent-success: #10b981;
+  --accent-success-hover: #059669;
+  --accent-danger: #ef4444;
+  --accent-danger-hover: #dc2626;
+  --task-hover: #f8fafc;
+  --task-done-bg: #f1f5f9;
+  --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --transition-speed: 0.25s;
+}
+
+body.dark-mode {
+  --bg-body: #0f172a;
+  --bg-card: #1e293b;
+  --bg-header: linear-gradient(135deg, #020617 0%, #1e3a8a 100%);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --border-color: #334155;
+  --input-bg: #0f172a;
+  --task-hover: #263349;
+  --task-done-bg: #162032;
+  --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-primary);
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+}
+
+/* Cabecera */
+.app-header {
+  background: var(--bg-header);
+  color: var(--text-header);
+  padding: 28px 0;
+  margin-bottom: 32px;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.2);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.app-header .subtitle {
+  margin: 6px 0 0;
+  font-size: 1.45rem;
+  opacity: 0.9;
+}
+
+.btn-theme {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 1.35rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background var(--transition-speed) ease, transform 0.15s ease;
+}
+
+.btn-theme:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+/* Contenedor principal y tarjetas */
+.main-layout {
+  flex: 1;
+}
+
+.card-panel {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-card);
+  transition: background-color var(--transition-speed) ease, border-color var(--transition-speed) ease;
+}
+
+.panel-title {
+  margin: 0 0 18px;
+  font-size: 1.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+label {
+  font-weight: 500;
+  font-size: 1.4rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.custom-input {
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  height: 44px;
+  font-size: 1.45rem;
+  box-shadow: none;
+  transition: border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.custom-input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  outline: none;
+}
+
+.feedback-msg {
+  display: block;
+  min-height: 20px;
+  margin-top: 6px;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--accent-danger);
+}
+
+.feedback-msg.success {
+  color: var(--accent-success);
+}
+
+/* Botones principales */
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-custom-add {
+  flex: 1;
+  background-color: var(--accent-success);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  font-size: 1.45rem;
+  font-weight: 600;
+  transition: background-color var(--transition-speed) ease, transform 0.15s ease;
+}
+
+.btn-custom-add:hover,
+.btn-custom-add:focus {
+  background-color: var(--accent-success-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-custom-clear {
+  background-color: var(--accent-danger);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  font-size: 1.45rem;
+  font-weight: 600;
+  transition: background-color var(--transition-speed) ease, transform 0.15s ease;
+}
+
+.btn-custom-clear:hover,
+.btn-custom-clear:focus {
+  background-color: var(--accent-danger-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Cabecera de lista y contadores */
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.list-header .panel-title {
+  margin: 0;
+}
+
+.stats-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.badge-stat {
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 1.25rem;
+}
+
+.badge-stat strong {
+  color: var(--text-primary);
+}
+
+.badge-pending strong {
+  color: var(--accent-primary);
+}
+
+.badge-done strong {
+  color: var(--accent-success);
+}
+
+/* Búsqueda y filtros */
+.filter-bar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.filter-group {
+  display: inline-flex;
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+}
+
+.btn-filter {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 6px 14px;
+  font-size: 1.3rem;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-filter:hover {
+  color: var(--text-primary);
+}
+
+.btn-filter.active {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+/* Ítems de tarea */
+.task-list {
+  margin-bottom: 0;
+}
+
+.task-item {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm) !important;
+  margin-bottom: 10px;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  animation: fadeSlideIn 0.25s ease forwards;
+  transition: background-color 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+}
+
+.task-item:hover {
+  background-color: var(--task-hover);
+  border-color: var(--accent-primary);
+}
+
+.task-item.completed {
+  background-color: var(--task-done-bg);
+}
+
+.task-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.task-checkbox {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--accent-success);
+  cursor: pointer;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.task-text {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  word-break: break-word;
+  transition: color 0.2s ease;
+}
+
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+  opacity: 0.75;
+}
+
+.btn-delete-task {
+  background-color: transparent;
+  color: var(--accent-danger);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 6px;
+  padding: 5px 11px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-delete-task:hover {
+  background-color: var(--accent-danger);
+  color: #ffffff;
+}
+
+.empty-message {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 1.45rem;
+  padding: 28px 16px;
+  margin: 0;
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+/* Pie de página */
+.app-footer {
+  text-align: center;
+  padding: 18px 0;
+  color: var(--text-secondary);
+  font-size: 1.35rem;
+  border-top: 1px solid var(--border-color);
+  margin-top: auto;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Diseño Responsive */
+@media (max-width: 767px) {
+  .app-header {
+    padding: 20px 0;
+    margin-bottom: 20px;
+  }
+
+  .app-header h1 {
+    font-size: 2.1rem;
+  }
+
+  .card-panel {
+    padding: 18px;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+  }
+
+  .filter-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .btn-filter {
+    flex: 1;
+    text-align: center;
+  }
+}
